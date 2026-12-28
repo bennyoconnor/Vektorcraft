@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VektorCraft Studio — Vectorizer Logo Esport &amp; Ilustrasi Detail</title>
+  <meta name="description" content="Aplikasi vectorize logo detail tinggi untuk maskot esport, ilustrasi kompleks, dan emblem. Dilengkapi engine VTracer 1.1, pra-pemrosesan LAB, hapus background otomatis, inspeksi wireframe, dan editor palet SVG." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%231B1F25'/%3E%3Cpath d='M14 5.5L21 17.5L16.5 21.5H11.5L7 17.5L14 5.5Z' stroke='%23F97316' stroke-width='2' fill='none' stroke-linejoin='round'/%3E%3Ccircle cx='14' cy='15' r='2.2' fill='%23FDBA74'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Studio Header -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <div class="brand" id="brand-logo" title="VektorCraft Studio">
+          <svg class="brand-mark" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="25" height="25" rx="7" fill="#1B1F25" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <path d="M14 5.5L21 17.5L16.5 21.5H11.5L7 17.5L14 5.5Z" stroke="#F97316" stroke-width="1.75" stroke-linejoin="round"/>
+            <path d="M14 5.5V14.5" stroke="#F97316" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="14" cy="15" r="2" fill="#FDBA74"/>
+            <circle cx="7" cy="17.5" r="1.4" fill="#F1F3F5"/>
+            <circle cx="21" cy="17.5" r="1.4" fill="#F1F3F5"/>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">VektorCraft</span>
+            <span class="brand-sub">Studio</span>
+          </div>
+        </div>
+
+        <div class="topbar-divider"></div>
+
+        <div class="file-chip" id="file-chip" title="File aktif">
+          <span class="file-dot" id="file-status-dot"></span>
+          <span class="file-name" id="active-filename">esport_wolf.jpg</span>
+          <span class="file-dim" id="active-dimensions">1024 × 1024</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp,image/bmp,image/tiff" hidden />
+        <button class="btn btn-secondary" id="btn-upload" type="button" title="Unggah logo PNG, JPG, atau WEBP">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13V4m0 0L6.5 7.5M10 4l3.5 3.5"/>
+            <path d="M4 13.5v1.5A1.5 1.5 0 005.5 16.5h9a1.5 1.5 0 001.5-1.5v-1.5"/>
+          </svg>
+          <span>Unggah Logo</span>
+        </button>
+
+        <div class="export-dropdown" id="export-dropdown">
+          <button class="btn btn-primary" id="btn-export-toggle" type="button" disabled>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 3.5v9m0 0l-3.5-3.5M10 12.5l3.5-3.5"/>
+              <path d="M4 15.5h12"/>
+            </svg>
+            <span>Ekspor</span>
+            <svg class="chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 6.5L8 10l3.5-3.5"/>
+            </svg>
+          </button>
+          <div class="dropdown-menu" id="export-menu" hidden>
+            <button type="button" class="menu-item" id="export-svg">
+              <div class="menu-item-title">Unduh SVG Asli</div>
+              <div class="menu-item-desc">Layer &amp; warna penuh, siap Illustrator / Figma</div>
+            </button>
+            <button type="button" class="menu-item" id="export-svg-opt">
+              <div class="menu-item-title">Unduh SVG Teroptimasi</div>
+              <div class="menu-item-desc">Lebih ringan, angka koordinat ringkas</div>
+            </button>
+            <button type="button" class="menu-item" id="export-svg-grouped">
+              <div class="menu-item-title">Unduh SVG Grouped (AI / Corel)</div>
+              <div class="menu-item-desc">Dikelompokkan per warna tanpa ubah urutan layer</div>
+            </button>
+            <button type="button" class="menu-item" id="export-copy">
+              <div class="menu-item-title">Salin Kode SVG</div>
+              <div class="menu-item-desc">Tempel langsung ke HTML, React, atau Figma</div>
+            </button>
+            <div class="menu-divider"></div>
+            <button type="button" class="menu-item" id="export-png-2k">
+              <div class="menu-item-title">Unduh PNG HD (2048 px)</div>
+              <div class="menu-item-desc">Render tajam dari vektor SVG</div>
+            </button>
+            <button type="button" class="menu-item" id="export-png-4k">
+              <div class="menu-item-title">Unduh PNG Ultra (4096 px)</div>
+              <div class="menu-item-desc">Siap cetak jersey, banner, &amp; stiker</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Studio Workspace -->
+    <main class="workspace">
+      <!-- Interactive Preview Stage -->
+      <section class="stage-column" aria-label="Area Pratinjau Vektor">
+        <!-- Floating View Toolbar -->
+        <div class="stage-toolbar">
+          <div class="seg-group" role="group" aria-label="Mode Perbandingan">
+            <button type="button" class="seg-btn active" data-view="split" id="view-split" title="Geser garis pembanding (Shortcut: 1)">Split</button>
+            <button type="button" class="seg-btn" data-view="side" id="view-side" title="Bersebelahan sinkron (Shortcut: 2)">Banding</button>
+            <button type="button" class="seg-btn" data-view="vector" id="view-vector" title="Tampilkan vektor saja (Shortcut: 3)">Vektor</button>
+            <button type="button" class="seg-btn" data-view="raster" id="view-raster" title="Tampilkan gambar asli saja (Shortcut: 4)">Asli</button>
+          </div>
+
+          <div class="toolbar-sep"></div>
+
+          <div class="seg-group" role="group" aria-label="Gaya Tampilan Vektor">
+            <button type="button" class="seg-btn active" data-render="fill" id="render-fill" title="Warna isi normal">Fill</button>
+            <button type="button" class="seg-btn" data-render="xray" id="render-xray" title="Tembus pandang + garis path">X-Ray</button>
+            <button type="button" class="seg-btn" data-render="wireframe" id="render-wireframe" title="Hanya garis kurva vektor">Wireframe</button>
+          </div>
+
+          <div class="toolbar-sep"></div>
+
+          <div class="backdrop-picker" role="group" aria-label="Latar Kanvas">
+            <button type="button" class="bg-swatch swatch-checker active" data-bg="checker" id="bg-checker" title="Latar transparan (checkerboard)"></button>
+            <button type="button" class="bg-swatch swatch-dark" data-bg="dark" id="bg-dark" title="Latar hitam pekat"></button>
+            <button type="button" class="bg-swatch swatch-mid" data-bg="mid" id="bg-mid" title="Latar abu netral"></button>
+            <button type="button" class="bg-swatch swatch-light" data-bg="light" id="bg-light" title="Latar putih bersih"></button>
+          </div>
+        </div>
+
+        <!-- Viewport -->
+        <div class="canvas-viewport bg-checker" id="canvas-viewport">
+          <!-- Single/Split/Vector/Raster Stage -->
+          <div class="canvas-transform" id="canvas-transform">
+            <div class="artboard" id="artboard">
+              <div class="layer-raster" id="layer-raster">
+                <img id="raster-img" alt="Logo asli raster" draggable="false" />
+              </div>
+              <div class="layer-vector" id="layer-vector">
+                <div class="svg-host" id="svg-host"></div>
+              </div>
+              <div class="split-divider" id="split-divider" role="slider" aria-label="Pembatas perbandingan raster dan vektor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+                <div class="split-handle">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side-by-Side Synchronized Stage -->
+          <div class="side-stage" id="side-stage" hidden>
+            <div class="side-pane">
+              <span class="stage-badge badge-left">RASTER ASLI</span>
+              <div class="side-transform" id="side-raster-transform">
+                <img id="side-raster-img" alt="Logo asli sisi kiri" draggable="false" />
+              </div>
+            </div>
+            <div class="side-divider"></div>
+            <div class="side-pane">
+              <span class="stage-badge badge-right">HASIL VEKTOR</span>
+              <div class="side-transform" id="side-vector-transform">
+                <div class="svg-host" id="side-svg-host"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Corner Labels for Split Mode -->
+          <span class="stage-badge badge-tl" id="badge-raster">RASTER</span>
+          <span class="stage-badge badge-tr" id="badge-vector">VEKTOR SVG</span>
+
+          <!-- Empty State (shown only if nothing loaded) -->
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="6" y="8" width="36" height="32" rx="6"/>
+                <path d="M14 30l8-9 6 6 4-4 6 7" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="17" cy="17" r="2.5"/>
+              </svg>
+            </div>
+            <h2>Tarik &amp; Lepas Logo di Sini</h2>
+            <p>Mendukung maskot esport, ilustrasi cel-shading, emblem arsir, hingga sketsa garis (PNG, JPG, WEBP).</p>
+            <button type="button" class="btn btn-primary" id="btn-empty-upload">Pilih File Gambar</button>
+          </div>
+
+          <!-- Processing Overlay -->
+          <div class="processing-overlay" id="processing-overlay" hidden>
+            <div class="processing-card">
+              <div class="spinner"></div>
+              <div class="processing-text">
+                <strong id="processing-title">Memproses Vektor Detail...</strong>
+                <span id="processing-sub">Pra-pemrosesan gambar &amp; kurva Bezier VTracer</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Drag & Drop Overlay -->
+          <div class="drop-overlay" id="drop-overlay" hidden>
+            <div class="drop-box">
+              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 24V8m0 0l-6 6m6-6l6 6"/>
+                <path d="M7 23v4a3 3 0 003 3h16a3 3 0 003-3v-4"/>
+              </svg>
+              <span>Lepaskan gambar untuk langsung di-vectorize</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Floating Telemetry & Zoom Bar -->
+        <div class="telemetry-bar">
+          <div class="zoom-controls">
+            <button type="button" class="icon-btn" id="btn-zoom-out" title="Perkecil (Scroll bawah)">−</button>
+            <button type="button" class="zoom-readout" id="btn-zoom-fit" title="Klik untuk pas di layar">100%</button>
+            <button type="button" class="icon-btn" id="btn-zoom-in" title="Perbesar (Scroll atas)">+</button>
+            <button type="button" class="icon-btn text-btn" id="btn-fit" title="Sesuaikan ke layar (Shortcut: F)">Fit</button>
+          </div>
+
+          <div class="telemetry-sep"></div>
+
+          <div class="stats-row" id="stats-row">
+            <div class="stat-item" title="Total elemen path vektor">
+              <span class="stat-label">Path</span>
+              <span class="stat-val" id="stat-paths">—</span>
+            </div>
+            <div class="stat-item" title="Total perintah kurva & titik anchor">
+              <span class="stat-label">Kurva</span>
+              <span class="stat-val" id="stat-nodes">—</span>
+            </div>
+            <div class="stat-item" title="Jumlah warna unik terdeteksi">
+              <span class="stat-label">Warna</span>
+              <span class="stat-val" id="stat-colors">—</span>
+            </div>
+            <div class="stat-item" title="Ukuran file SVG hasil trace">
+              <span class="stat-label">SVG</span>
+              <span class="stat-val" id="stat-size">—</span>
+            </div>
+            <div class="stat-item" title="Total waktu pra-proses + tracing">
+              <span class="stat-label">Waktu</span>
+              <span class="stat-val" id="stat-time">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Studio Inspector -->
+      <aside class="inspector" aria-label="Panel Kontrol Vectorizer">
+        <div class="inspector-tabs" role="tablist">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="trace" id="tab-trace">Trace</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="palette" id="tab-palette">
+            Palet <span class="tab-count" id="palette-count-badge">0</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="samples" id="tab-samples">Sampel</button>
+        </div>
+
+        <div class="inspector-scroll">
+          <!-- TAB 1: TRACE SETTINGS -->
+          <div class="tab-panel active" id="panel-trace" role="tabpanel">
+            <div class="panel-section">
+              <div class="section-header">
+                <h3>Preset Gaya Logo</h3>
+              </div>
+              <div class="preset-grid" id="preset-grid"></div>
+            </div>
+
+            <!-- Background Removal Accordion -->
+            <details class="accordion" open>
+              <summary class="accordion-head">
+                <span>Hapus Background</span>
+                <label class="switch" onclick="event.stopPropagation()">
+                  <input type="checkbox" id="opt-remove-bg" />
+                  <span class="switch-track"></span>
+                </label>
+              </summary>
+              <div class="accordion-body">
+                <div class="control-row">
+                  <div class="control-label">
+                    <span>Toleransi Warna (LAB)</span>
+                    <output id="val-bg-tolerance">22</output>
+                  </div>
+                  <input type="range" id="opt-bg-tolerance" min="4" max="80" step="1" value="22" />
+                </div>
+                <label class="check-row">
+                  <input type="checkbox" id="opt-remove-bg-holes" />
+                  <span>Hapus juga latar di lubang dalam (mis. sela sayap/ranting)</span>
+                </label>
+                <label class="check-row">
+                  <input type="checkbox" id="opt-strip-halo" checked />
+                  <span>Bersihkan halo/pinggiran anti-alias</span>
+                </label>
+                <div class="detected-bg-row" id="detected-bg-row" hidden>
+                  <span>Latar terdeteksi:</span>
+                  <span class="mini-swatch" id="detected-bg-swatch"></span>
+                  <code id="detected-bg-hex">#000000</code>
+                </div>
+              </div>
+            </details>
+
+            <!-- Preprocessing Accordion -->
+            <details class="accordion" open>
+              <summary class="accordion-head">
+                <span>Pra-Pemrosesan Detail</span>
+                <span class="acc-hint">Pra-trace</span>
+              </summary>
+              <div class="accordion-body">
+                <div class="control-row">
+                  <div class="control-label">
+                    <span>Supersampling (Upscale)</span>
+                    <output id="val-upscale">1.25×</output>
+                  </div>
+                  <div class="seg-mini seg-4" id="seg-upscale">
+                    <button type="button" data-upscale="1">1×</button>
+                    <button type="button" data-upscale="1.25" class="active">1.25×</button>
+                    <button type="button" data-upscale="1.5">1.5×</button>
+                    <button type="button" data-upscale="2">2×</button>
+                  </div>
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label">
+                    <span>Reduksi Noise (Bilateral)</span>
+                    <output id="val-denoise">24</output>
+                  </div>
+                  <input type="range" id="opt-denoise" min="0" max="100" step="2" value="24" />
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label">
+                    <span>Pertajam Tepi &amp; Armor</span>
+                    <output id="val-sharpen">34</output>
+                  </div>
+                  <input type="range" id="opt-sharpen" min="0" max="100" step="2" value="34" />
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label">
+                    <span>Kontras</span>
+                    <output id="val-contrast">4</output>
+                  </div>
+                  <input type="range" id="opt-contrast" min="-30" max="50" step="2" value="4" />
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label">
+                    <span>Kuantisasi K-Means</span>
+                    <output id="val-quantize">Mati</output>
+                  </div>
+                  <input type="range" id="opt-quantize" min="0" max="64" step="2" value="0" />
+                  <small class="field-hint">Kunci gradasi menjadi blok cel-shading rapi sebelum tracing.</small>
+                </div>
+              </div>
+            </details>
+
+            <!-- Advanced VTracer Accordion -->
+            <details class="accordion">
+              <summary class="accordion-head">
+                <span>Engine VTracer Lanjutan</span>
+                <span class="acc-hint">v1.1 Rust</span>
+              </summary>
+              <div class="accordion-body">
+                <div class="control-row">
+                  <div class="control-label"><span>Algoritma Clustering</span></div>
+                  <select id="opt-clustering" class="select-input">
+                    <option value="color-cluster">Color Cluster (Esport &amp; Ilustrasi)</option>
+                    <option value="watershed">Watershed (Detail Mikro / Tekstur)</option>
+                    <option value="bw">Hitam-Putih (Line Art / Tinta)</option>
+                  </select>
+                </div>
+
+                <div class="grid-2">
+                  <div class="control-row">
+                    <div class="control-label"><span>Mode Layer</span></div>
+                    <select id="opt-hierarchical" class="select-input">
+                      <option value="stacked">Stacked (Rapat)</option>
+                      <option value="cutout">Cutout (Potong)</option>
+                    </select>
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label"><span>Tipe Kurva</span></div>
+                    <select id="opt-mode" class="select-input">
+                      <option value="spline">Spline (Halus)</option>
+                      <option value="polygon">Polygon (Tajam)</option>
+                      <option value="pixel">Pixel Art</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="watershed-controls" hidden>
+                  <div class="control-row">
+                    <div class="control-label">
+                      <span>Detail Watershed</span>
+                      <output id="val-watershed-detail">150</output>
+                    </div>
+                    <input type="range" id="opt-watershed-detail" min="32" max="240" step="4" value="150" />
+                  </div>
+                </div>
+
+                <div id="bw-controls" hidden>
+                  <label class="check-row">
+                    <input type="checkbox" id="opt-adaptive" checked />
+                    <span>Adaptive Threshold (lebih peka arsir tipis)</span>
+                  </label>
+                  <div class="control-row">
+                    <div class="control-label">
+                      <span>Ambang Biner / Sensitivitas</span>
+                      <output id="val-binary-threshold">128</output>
+                    </div>
+                    <input type="range" id="opt-binary-threshold" min="20" max="235" step="2" value="128" />
+                  </div>
+                </div>
+
+                <div id="color-controls">
+                  <div class="control-row">
+                    <div class="control-label">
+                      <span>Presisi Warna</span>
+                      <output id="val-color-precision">8</output>
+                    </div>
+                    <input type="range" id="opt-color-precision" min="1" max="8" step="1" value="8" />
+                  </div>
+
+                  <div class="control-row">
+                    <div class="control-label">
+                      <span>Beda Gradasi Layer</span>
+                      <output id="val-layer-difference">14</output>
+                    </div>
+                    <input type="range" id="opt-layer-difference" min="2" max="96" step="2" value="14" />
+                    <small class="field-hint">Makin kecil = lebih banyak gradasi &amp; detail.</small>
+                  </div>
+
+                  <div class="control-row">
+                    <div class="control-label">
+                      <span>Batas Warna Native</span>
+                      <output id="val-max-colors">Tak Terbatas</output>
+                    </div>
+                    <input type="range" id="opt-max-colors" min="0" max="96" step="2" value="0" />
+                  </div>
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label">
+                    <span>Filter Bercak Kecil (Speckle)</span>
+                    <output id="val-filter-speckle">2</output>
+                  </div>
+                  <input type="range" id="opt-filter-speckle" min="0" max="20" step="1" value="2" />
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label">
+                    <span>Ambang Sudut Tajam</span>
+                    <output id="val-corner-threshold">42°</output>
+                  </div>
+                  <input type="range" id="opt-corner-threshold" min="10" max="180" step="2" value="42" />
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label">
+                    <span>Panjang Segmen Kurva</span>
+                    <output id="val-length-threshold">3.5</output>
+                  </div>
+                  <input type="range" id="opt-length-threshold" min="2" max="12" step="0.5" value="3.5" />
+                </div>
+
+                <div class="grid-2">
+                  <div class="control-row">
+                    <div class="control-label">
+                      <span>Presisi Desimal</span>
+                      <output id="val-path-precision">2</output>
+                    </div>
+                    <input type="range" id="opt-path-precision" min="0" max="4" step="1" value="2" />
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label">
+                      <span>Optimasi Path</span>
+                      <output id="val-optimize">1</output>
+                    </div>
+                    <input type="range" id="opt-optimize" min="0" max="3" step="1" value="1" />
+                  </div>
+                </div>
+
+                <label class="check-row">
+                  <input type="checkbox" id="opt-remove-tiny" />
+                  <span>Buang serpihan path mikro pasca-trace</span>
+                </label>
+              </div>
+            </details>
+          </div>
+
+          <!-- TAB 2: PALETTE EDITOR -->
+          <div class="tab-panel" id="panel-palette" role="tabpanel">
+            <div class="panel-section">
+              <div class="section-header">
+                <h3>Rapikan Palet Otomatis</h3>
+                <button type="button" class="link-btn" id="btn-undo-merge" hidden>Urungkan</button>
+              </div>
+              <div class="merge-card">
+                <div class="seg-mini" id="seg-merge-mode">
+                  <button type="button" data-merge-mode="delta" class="active">Ambang ΔE</button>
+                  <button type="button" data-merge-mode="target">Target Warna</button>
+                </div>
+
+                <div class="control-row" id="merge-delta-row">
+                  <div class="control-label">
+                    <span>Kemiripan Warna (LAB ΔE)</span>
+                    <output id="val-merge-delta">10 · Seimbang</output>
+                  </div>
+                  <input type="range" id="opt-merge-delta" min="2" max="45" step="1" value="10" />
+                </div>
+
+                <div class="control-row" id="merge-target-row" hidden>
+                  <div class="control-label">
+                    <span>Target Maksimal Warna</span>
+                    <output id="val-merge-target">16 warna</output>
+                  </div>
+                  <input type="range" id="opt-merge-target" min="2" max="48" step="1" value="16" />
+                </div>
+
+                <label class="check-row compact">
+                  <input type="checkbox" id="opt-merge-dominant" checked />
+                  <span>Pertahankan warna dominan (lebih tajam)</span>
+                </label>
+
+                <div class="merge-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-merge-colors">
+                    Gabung Warna Mirip
+                  </button>
+                  <span class="merge-est" id="merge-estimate">—</span>
+                </div>
+
+                <div class="opt-result merge-result" id="merge-result" hidden></div>
+              </div>
+            </div>
+
+            <div class="panel-section">
+              <div class="section-header">
+                <h3>Palet Warna Vektor</h3>
+                <button type="button" class="link-btn" id="btn-reset-palette">Reset Asli</button>
+              </div>
+              <p class="panel-desc">Klik kotak warna untuk ubah semua path sekaligus. Hover untuk menyorot layer, atau klik ikon mata untuk menyembunyikan warna.</p>
+              <div class="palette-list" id="palette-list">
+                <div class="palette-empty">Belum ada vektor. Silakan proses logo terlebih dahulu.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: SAMPLES & SVG CODE -->
+          <div class="tab-panel" id="panel-samples" role="tabpanel">
+            <div class="panel-section">
+              <div class="section-header">
+                <h3>Uji dengan Logo Detail</h3>
+              </div>
+              <div class="sample-list" id="sample-list"></div>
+            </div>
+
+            <div class="panel-section">
+              <div class="section-header">
+                <h3>Optimasi &amp; Kode SVG</h3>
+                <button type="button" class="link-btn" id="btn-copy-code">Salin</button>
+              </div>
+              <div class="opt-row">
+                <select id="opt-svg-precision" class="select-input">
+                  <option value="2">Presisi 2 desimal (Seimbang)</option>
+                  <option value="1">Presisi 1 desimal (Ringan)</option>
+                  <option value="0">Bilangan bulat (Paling kecil)</option>
+                  <option value="3">Presisi 3 desimal (Ultra)</option>
+                </select>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-optimize-svg">Optimasi</button>
+              </div>
+              <div class="opt-result" id="opt-result" hidden></div>
+              <textarea id="svg-code-preview" class="code-box" readonly spellcheck="false" placeholder="Kode SVG akan tampil di sini..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Apply Footer -->
+        <div class="inspector-footer">
+          <button type="button" class="btn btn-primary btn-block" id="btn-trace">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 15.5l3-8 8-3-3 8-8 3z"/>
+              <circle cx="10" cy="10" r="1.2" fill="currentColor" stroke="none"/>
+            </svg>
+            <span id="btn-trace-label">Terapkan &amp; Vectorize</span>
+          </button>
+          <div class="footer-meta">
+            <label class="check-row compact">
+              <input type="checkbox" id="opt-auto-trace" />
+              <span>Trace otomatis saat ubah slider</span>
+            </label>
+            <span class="dirty-pill" id="dirty-pill" hidden>Ada perubahan</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
